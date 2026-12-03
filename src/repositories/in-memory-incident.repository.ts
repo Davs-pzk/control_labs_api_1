@@ -12,7 +12,7 @@ import {
 export class InMemoryIncidentRepository
   implements IncidentRepository
 {
-  private readonly incidents = new Map<number, Incident>();
+  private readonly incidents = new Map<string, Incident>();
 
   private nextId = 1;
 
@@ -21,7 +21,7 @@ export class InMemoryIncidentRepository
   ): Promise<Incident> {
     const incident: Incident = {
       ...input,
-      id: this.nextId++,
+      id: String(this.nextId++),
       estado: 'PENDIENTE',
       createdAt: new Date().toISOString()
     };
@@ -55,19 +55,19 @@ export class InMemoryIncidentRepository
   }
 
   public async findById(
-    id: number
+    id: string | number
   ): Promise<Incident | null> {
-    const incident = this.incidents.get(id);
+    const incident = this.incidents.get(String(id));
 
     return incident ? { ...incident } : null;
   }
 
   public async updateStatus(
-    id: number,
+    id: string | number,
     expectedStatus: IncidentStatus,
     status: IncidentStatus
   ): Promise<Incident | null> {
-    const incident = this.incidents.get(id);
+    const incident = this.incidents.get(String(id));
 
     if (!incident || incident.estado !== expectedStatus) {
       return null;
@@ -78,7 +78,7 @@ export class InMemoryIncidentRepository
       estado: status
     };
 
-    this.incidents.set(id, updated);
+    this.incidents.set(String(id), updated);
 
     return { ...updated };
   }

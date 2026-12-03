@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch server.ts",
     "build": "tsc",
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:generate": "prisma generate",
+    "verify": "npm run build && npm run db:generate"
   },
   "keywords": [],
   "author": "",
