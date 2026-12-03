@@ -7,7 +7,10 @@ export type IncidentStatus =
 
 export interface ICreateIncidentDTO {
   equipmentId: string;
-  reportedBy: string;
   descripcion: string;
   prioridad: IncidentPriority;
+}
+
+export interface ICreateIncidentInputDTO extends ICreateIncidentDTO {
+  reportedBy: string;
 }

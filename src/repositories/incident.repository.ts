@@ -1,10 +1,10 @@
 import {
-  ICreateIncidentDTO,
+  ICreateIncidentInputDTO,
   IncidentPriority,
   IncidentStatus
 } from '../DTOs/incident.dto';
 
-export interface Incident extends ICreateIncidentDTO {
+export interface Incident extends ICreateIncidentInputDTO {
   id: string;
   estado: IncidentStatus;
   createdAt: string;
@@ -18,7 +18,7 @@ export interface IncidentFilters {
 }
 
 export interface IncidentRepository {
-  create(input: ICreateIncidentDTO): Promise<Incident>;
+  create(input: ICreateIncidentInputDTO): Promise<Incident>;
 
   findAll(filters?: IncidentFilters): Promise<Incident[]>;
 

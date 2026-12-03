@@ -1,5 +1,5 @@
 import {
-  ICreateIncidentDTO,
+  ICreateIncidentInputDTO,
   IncidentStatus
 } from '../DTOs/incident.dto';
 
@@ -17,7 +17,7 @@ export class InMemoryIncidentRepository
   private nextId = 1;
 
   public async create(
-    input: ICreateIncidentDTO
+    input: ICreateIncidentInputDTO
   ): Promise<Incident> {
     const incident: Incident = {
       ...input,

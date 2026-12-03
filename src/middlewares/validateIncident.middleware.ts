@@ -64,7 +64,6 @@ const isCreateIncidentDTO = (
 
   const allowedFields = new Set([
     'equipmentId',
-    'reportedBy',
     'descripcion',
     'prioridad'
   ]);
@@ -74,7 +73,6 @@ const isCreateIncidentDTO = (
       allowedFields.has(key)
     ) &&
     isUuid(incident.equipmentId) &&
-    isUuid(incident.reportedBy) &&
     typeof incident.descripcion === 'string' &&
     incident.descripcion.trim() !== '' &&
     incident.descripcion.trim().length <=

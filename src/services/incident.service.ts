@@ -1,5 +1,5 @@
 import {
-  ICreateIncidentDTO,
+  ICreateIncidentInputDTO,
   IncidentPriority,
   IncidentStatus
 } from '../DTOs/incident.dto';
@@ -35,7 +35,7 @@ export class IncidentService {
   ) {}
 
   public async createIncident(
-    input: ICreateIncidentDTO
+    input: ICreateIncidentInputDTO
   ): Promise<Incident> {
     this.validateUuid(input.equipmentId, 'equipmentId');
     this.validateUuid(input.reportedBy, 'reportedBy');

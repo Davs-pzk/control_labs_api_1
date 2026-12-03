@@ -1,5 +1,5 @@
 import { Incident as PrismaIncident, Prisma, PrismaClient } from '@prisma/client';
-import { ICreateIncidentDTO, IncidentPriority, IncidentStatus } from '../DTOs/incident.dto';
+import { ICreateIncidentInputDTO, IncidentPriority, IncidentStatus } from '../DTOs/incident.dto';
 import { DomainError } from '../errors/domain.error';
 import { Incident, IncidentFilters, IncidentRepository } from './incident.repository';
 
@@ -16,7 +16,7 @@ const toStatus = (value: string): IncidentStatus => {
 export class PrismaIncidentRepository implements IncidentRepository {
   constructor(private readonly database: PrismaClient) {}
 
-  public async create(input: ICreateIncidentDTO): Promise<Incident> {
+  public async create(input: ICreateIncidentInputDTO): Promise<Incident> {
     try {
       const incident = await this.database.incident.create({
         data: { ...input, estado: 'PENDIENTE' }
