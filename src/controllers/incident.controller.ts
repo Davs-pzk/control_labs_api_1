@@ -54,7 +54,7 @@ export class IncidentController {
   ): Promise<void> => {
     const incident =
       await incidentService.getIncidentDetail(
-        req.params.id
+        Number(req.params.id)
       );
 
     res.status(200).json({
@@ -73,7 +73,7 @@ export class IncidentController {
   ): Promise<void> => {
     const incident =
       await incidentService.updateIncidentStatus(
-        req.params.id,
+        Number(req.params.id),
         req.body.estado
       );
 
