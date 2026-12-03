@@ -5,3 +5,12 @@ export interface ICreateUserDTO {
   nombre: string;
   rol: UserRole;
 }
+
+export interface IUpdateUserDTO {
+  email?: string;
+  nombre?: string;
+}
+
+export interface IUserActiveDTO {
+  activo: boolean;
+}
