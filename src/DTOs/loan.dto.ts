@@ -5,4 +5,6 @@ export interface ICreateLoanDTO {
   numeroPc: number;
 }
 
-export type LoanStatus = 'PENDIENTE_APROBACION' | 'APROBADO_Y_FIRMADO';
+export type LoanStatus =
+  | 'PENDIENTE_APROBACION'
+  | 'APROBADO_Y_FIRMADO';
