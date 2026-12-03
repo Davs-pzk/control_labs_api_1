@@ -6,12 +6,13 @@ import {
 import {
   Loan,
   LoanFilters,
+  LoanId,
   LoanRepository
 } from './loan.repository';
 
 export class InMemoryLoanRepository
   implements LoanRepository {
-  private readonly loans = new Map<number, Loan>();
+  private readonly loans = new Map<string, Loan>();
 
   private nextId = 1;
 
@@ -20,7 +21,7 @@ export class InMemoryLoanRepository
   ): Promise<Loan> {
     const loan: Loan = {
       ...input,
-      id: this.nextId++,
+      id: String(this.nextId++),
       estado: 'PENDIENTE_APROBACION',
       createdAt: new Date().toISOString(),
       acceptedAt: null
@@ -46,9 +47,9 @@ export class InMemoryLoanRepository
   }
 
   public async findById(
-    id: number
+    id: LoanId
   ): Promise<Loan | null> {
-    const loan = this.loans.get(id);
+    const loan = this.loans.get(String(id));
 
     return loan
       ? { ...loan }
@@ -56,11 +57,12 @@ export class InMemoryLoanRepository
   }
 
   public async updateStatus(
-    id: number,
+    id: LoanId,
     expectedStatus: LoanStatus,
     status: LoanStatus
   ): Promise<Loan | null> {
-    const current = this.loans.get(id);
+    const normalizedId = String(id);
+    const current = this.loans.get(normalizedId);
 
     if (
       !current ||
@@ -78,7 +80,7 @@ export class InMemoryLoanRepository
           : current.acceptedAt
     };
 
-    this.loans.set(id, updated);
+    this.loans.set(normalizedId, updated);
 
     return { ...updated };
   }

@@ -3,8 +3,10 @@ import {
   LoanStatus
 } from '../DTOs/loan.dto';
 
+export type LoanId = string | number;
+
 export interface Loan extends ICreateLoanDTO {
-  id: number;
+  id: string;
   estado: LoanStatus;
   createdAt: string;
   acceptedAt: string | null;
@@ -19,10 +21,10 @@ export interface LoanRepository {
 
   findAll(filters?: LoanFilters): Promise<Loan[]>;
 
-  findById(id: number): Promise<Loan | null>;
+  findById(id: LoanId): Promise<Loan | null>;
 
   updateStatus(
-    id: number,
+    id: LoanId,
     expectedStatus: LoanStatus,
     status: LoanStatus
   ): Promise<Loan | null>;
