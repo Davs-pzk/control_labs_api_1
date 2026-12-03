@@ -17,3 +17,11 @@ export interface ICreateEquipmentDTO {
   tipo: EquipmentType;
   roomId: string;
 }
+
+export interface IUpdateEquipmentDTO {
+  placaSena?: string;
+  codigoActivo?: string;
+  tipo?: EquipmentType;
+  roomId?: string;
+  estado?: EquipmentStatus;
+}
