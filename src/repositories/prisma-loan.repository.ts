@@ -3,14 +3,11 @@ import {
   Prisma,
   PrismaClient
 } from '@prisma/client';
-
 import {
   ICreateLoanDTO,
   LoanStatus
 } from '../DTOs/loan.dto';
-
 import { DomainError } from '../errors/domain.error';
-
 import {
   Loan,
   LoanFilters,
@@ -19,10 +16,16 @@ import {
 } from './loan.repository';
 
 const toLoanStatus = (value: string): LoanStatus => {
-  if (value === 'PENDIENTE_APROBACION' || value === 'APROBADO_Y_FIRMADO') {
+  if (
+    value === 'PENDIENTE_APROBACION' ||
+    value === 'APROBADO_Y_FIRMADO'
+  ) {
     return value;
   }
-  throw new Error(`Estado de préstamo no reconocido en la base de datos: ${value}`);
+
+  throw new Error(
+    `Estado de préstamo no reconocido en la base de datos: ${value}`
+  );
 };
 
 export class PrismaLoanRepository implements LoanRepository {
@@ -38,6 +41,7 @@ export class PrismaLoanRepository implements LoanRepository {
           numeroPc: input.numeroPc
         }
       });
+
       return this.toDomain(loan);
     } catch (error) {
       if (
@@ -49,6 +53,7 @@ export class PrismaLoanRepository implements LoanRepository {
           'La sala, el instructor o el guarda indicados no existen.'
         );
       }
+
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2004'
@@ -58,43 +63,56 @@ export class PrismaLoanRepository implements LoanRepository {
           'Los datos del préstamo incumplen una restricción de la base de datos.'
         );
       }
+
       throw error;
     }
   }
 
-  public async findAll(filters: LoanFilters = {}): Promise<Loan[]> {
+  public async findAll(
+    filters: LoanFilters = {}
+  ): Promise<Loan[]> {
     const loans = await this.database.loan.findMany({
-      where: filters.roomId ? { roomId: filters.roomId } : undefined,
+      where: filters.roomId
+        ? { roomId: filters.roomId }
+        : undefined,
       orderBy: { createdAt: 'desc' }
     });
+
     return loans.map((loan) => this.toDomain(loan));
   }
 
-  public async findById(id: string): Promise<Loan | null> {
+  public async findById(
+    id: LoanId
+  ): Promise<Loan | null> {
     const loan = await this.database.loan.findUnique({
-      where: { id: BigInt(id) }
+      where: { id: BigInt(String(id)) }
     });
+
     return loan ? this.toDomain(loan) : null;
   }
 
   public async updateStatus(
-    id: string,
+    id: LoanId,
     expectedStatus: LoanStatus,
     status: LoanStatus
   ): Promise<Loan | null> {
     const result = await this.database.loan.updateMany({
       where: {
-        id: BigInt(id),
+        id: BigInt(String(id)),
         estado: expectedStatus
       },
       data: {
         estado: status,
         acceptedAt:
-          status === 'APROBADO_Y_FIRMADO' ? new Date() : null
+          status === 'APROBADO_Y_FIRMADO'
+            ? new Date()
+            : null
       }
     });
 
-    return result.count === 0 ? null : this.findById(id);
+    return result.count === 0
+      ? null
+      : this.findById(id);
   }
 
   private toDomain(loan: PrismaLoan): Loan {

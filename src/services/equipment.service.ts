@@ -77,7 +77,7 @@ export class EquipmentService {
     return this.equipmentRepository.findAll(normalizedFilters);
   }
 
-  public async getEquipmentDetail(id: number): Promise<Equipment> {
+  public async getEquipmentDetail(id: string | number): Promise<Equipment> {
     this.validateId(id);
 
     const equipment = await this.equipmentRepository.findById(id);
@@ -93,7 +93,7 @@ export class EquipmentService {
   }
 
   public async updateEquipment(
-    id: number,
+    id: string | number,
     input: IUpdateEquipmentDTO
   ): Promise<Equipment> {
     this.validateId(id);
@@ -255,8 +255,8 @@ export class EquipmentService {
     }
   }
 
-  private validateId(id: number): void {
-    if (!Number.isInteger(id) || id <= 0) {
+  private validateId(id: string | number): void {
+    if (typeof id === 'number' && (!Number.isInteger(id) || id <= 0)) {
       throw new DomainError(
         'VALIDATION_ERROR',
         'El identificador del equipo debe ser un entero positivo.'

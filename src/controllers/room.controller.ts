@@ -41,7 +41,7 @@ export class RoomController {
     res: Response
   ): Promise<void> => {
     const room = await roomService.getRoomDetail(
-      Number(req.params.id)
+      req.params.id
     );
 
     res.status(200).json({
@@ -55,7 +55,7 @@ export class RoomController {
     res: Response
   ): Promise<void> => {
     const room = await roomService.updateRoom(
-      Number(req.params.id),
+      req.params.id,
       req.body
     );
 
@@ -74,7 +74,7 @@ export class RoomController {
     res: Response
   ): Promise<void> => {
     const room = await roomService.updateRoomStatus(
-      Number(req.params.id),
+      req.params.id,
       req.body.estado
     );
 

@@ -46,7 +46,7 @@ export class UserService {
     });
   }
 
-  public async getUserDetail(id: number): Promise<User> {
+  public async getUserDetail(id: string | number): Promise<User> {
     this.validateId(id);
 
     const user = await this.userRepository.findById(id);
@@ -62,7 +62,7 @@ export class UserService {
   }
 
   public async updateUser(
-    id: number,
+    id: string | number,
     input: IUpdateUserDTO
   ): Promise<User> {
     this.validateId(id);
@@ -110,7 +110,7 @@ export class UserService {
   }
 
   public async setUserActive(
-    id: number,
+    id: string | number,
     activo: boolean
   ): Promise<User> {
     this.validateId(id);
@@ -183,8 +183,8 @@ export class UserService {
     }
   }
 
-  private validateId(id: number): void {
-    if (!Number.isInteger(id) || id <= 0) {
+  private validateId(id: string | number): void {
+    if (typeof id === 'number' && (!Number.isInteger(id) || id <= 0)) {
       throw new DomainError(
         'VALIDATION_ERROR',
         'El identificador del usuario debe ser un entero positivo.'

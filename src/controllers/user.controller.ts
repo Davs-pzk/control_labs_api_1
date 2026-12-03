@@ -44,7 +44,7 @@ export class UserController {
     res: Response
   ): Promise<void> => {
     const user = await userService.getUserDetail(
-      Number(req.params.id)
+      req.params.id
     );
 
     res.status(200).json({
@@ -58,7 +58,7 @@ export class UserController {
     res: Response
   ): Promise<void> => {
     const user = await userService.updateUser(
-      Number(req.params.id),
+      req.params.id,
       req.body
     );
 
@@ -73,7 +73,7 @@ export class UserController {
     res: Response
   ): Promise<void> => {
     const user = await userService.setUserActive(
-      Number(req.params.id),
+      req.params.id,
       req.body.activo
     );
 

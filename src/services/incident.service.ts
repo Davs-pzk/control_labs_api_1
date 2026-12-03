@@ -78,7 +78,7 @@ export class IncidentService {
   }
 
   public async getIncidentDetail(
-    id: number
+    id: string | number
   ): Promise<Incident> {
     this.validateId(id);
 
@@ -95,7 +95,7 @@ export class IncidentService {
   }
 
   public async updateIncidentStatus(
-    id: number,
+    id: string | number,
     status: IncidentStatus
   ): Promise<Incident> {
     this.validateId(id);
@@ -196,9 +196,11 @@ export class IncidentService {
   }
 
   private validateId(
-    id: number
+    id: string | number
   ): void {
-    if (!Number.isInteger(id) || id <= 0) {
+    const value = String(id);
+
+    if (!/^[1-9][0-9]*$/.test(value)) {
       throw new DomainError(
         'VALIDATION_ERROR',
         'El identificador del incidente debe ser un entero positivo.'

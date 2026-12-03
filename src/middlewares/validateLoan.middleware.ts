@@ -1,21 +1,12 @@
-import {
-  Request,
-  Response,
-  NextFunction
-} from 'express';
-
+import { Request, Response, NextFunction } from 'express';
 import { ICreateLoanDTO } from '../DTOs/loan.dto';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 const BIGINT_PATTERN = /^[1-9]\d*$/;
 
-const isUuid = (
-  value: unknown
-): value is string =>
-  typeof value === 'string' &&
-  UUID_PATTERN.test(value);
+const isUuid = (value: unknown): value is string =>
+  typeof value === 'string' && UUID_PATTERN.test(value);
 
 const isCreateLoanDTO = (
   value: unknown
@@ -29,7 +20,6 @@ const isCreateLoanDTO = (
   }
 
   const loan = value as Record<string, unknown>;
-
   const allowedFields = new Set([
     'roomId',
     'instructorId',
@@ -39,9 +29,7 @@ const isCreateLoanDTO = (
 
   return (
     Object.keys(loan).length === allowedFields.size &&
-    Object.keys(loan).every((key) =>
-      allowedFields.has(key)
-    ) &&
+    Object.keys(loan).every((key) => allowedFields.has(key)) &&
     isUuid(loan.roomId) &&
     isUuid(loan.instructorId) &&
     isUuid(loan.guardaId) &&
@@ -62,7 +50,6 @@ export const validateLoanPayload = (
       code: 'VALIDATION_ERROR',
       error: 'Datos del préstamo inválidos.'
     });
-
     return;
   }
 
@@ -80,7 +67,6 @@ export const validateLoanIdParameter = (
       code: 'VALIDATION_ERROR',
       error: 'El identificador del préstamo debe ser un entero positivo.'
     });
-
     return;
   }
 
@@ -94,16 +80,12 @@ export const validateLoanSearchQuery = (
 ): void => {
   const { roomId } = req.query;
 
-  if (
-    roomId !== undefined &&
-    !isUuid(roomId)
-  ) {
+  if (roomId !== undefined && !isUuid(roomId)) {
     res.status(400).json({
       success: false,
       code: 'VALIDATION_ERROR',
       error: 'El filtro roomId debe ser un UUID válido.'
     });
-
     return;
   }
 

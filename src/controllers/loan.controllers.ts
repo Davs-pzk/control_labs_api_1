@@ -1,27 +1,16 @@
-import {
-  NextFunction,
-  Request,
-  Response
-} from 'express';
-
+import { NextFunction, Request, Response } from 'express';
 import { ICreateLoanDTO } from '../DTOs/loan.dto';
 import { loanService } from '../container';
 import { LoanFilters } from '../repositories/loan.repository';
 
 export class LoanController {
   public static createLoan = async (
-    req: Request<
-      Record<string, string>,
-      unknown,
-      ICreateLoanDTO
-    >,
+    req: Request<Record<string, string>, unknown, ICreateLoanDTO>,
     res: Response,
     next: NextFunction
   ): Promise<void> => {
     try {
-      const loan = await loanService.createLoan(
-        req.body
-      );
+      const loan = await loanService.createLoan(req.body);
 
       res.status(201).json({
         success: true,
@@ -39,12 +28,10 @@ export class LoanController {
   ): Promise<void> => {
     try {
       const { roomId } = req.query;
-
       const filters: LoanFilters = {
-        roomId:
-          typeof roomId === 'string'
-            ? roomId
-            : undefined
+        roomId: typeof roomId === 'string'
+          ? roomId
+          : undefined
       };
 
       const loans = await loanService.getLoans(filters);

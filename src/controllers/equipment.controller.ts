@@ -46,7 +46,7 @@ export class EquipmentController {
     res: Response
   ): Promise<void> => {
     const equipment = await equipmentService.getEquipmentDetail(
-      Number(req.params.id)
+      req.params.id
     );
 
     res.status(200).json({
@@ -60,7 +60,7 @@ export class EquipmentController {
     res: Response
   ): Promise<void> => {
     const equipment = await equipmentService.updateEquipment(
-      Number(req.params.id),
+      req.params.id,
       req.body
     );
 

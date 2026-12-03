@@ -208,9 +208,7 @@ export const validateIncidentIdParam = (
   res: Response,
   next: NextFunction
 ): void => {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
+  if (!/^[1-9][0-9]*$/.test(String(req.params.id))) {
     reject(
       res,
       'El identificador del incidente debe ser un entero positivo.'

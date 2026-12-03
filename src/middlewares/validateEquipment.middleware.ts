@@ -162,13 +162,11 @@ export const validateEquipmentIdParam = (
   res: Response,
   next: NextFunction
 ): void => {
-  const id = Number(req.params.id);
+  const UUID_PATTERN =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-  if (!Number.isInteger(id) || id <= 0) {
-    reject(
-      res,
-      'El identificador del equipo debe ser un entero positivo.'
-    );
+  if (!UUID_PATTERN.test(String(req.params.id))) {
+    reject(res, 'El identificador del equipo debe ser un UUID válido.');
     return;
   }
 

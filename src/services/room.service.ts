@@ -58,7 +58,7 @@ export class RoomService {
     return this.roomRepository.findAll(normalizedFilters);
   }
 
-  public async getRoomDetail(id: number): Promise<Room> {
+  public async getRoomDetail(id: string | number): Promise<Room> {
     this.validateId(id);
 
     const room = await this.roomRepository.findById(id);
@@ -74,7 +74,7 @@ export class RoomService {
   }
 
   public async updateRoom(
-    id: number,
+    id: string | number,
     input: IUpdateRoomDTO
   ): Promise<Room> {
     this.validateId(id);
@@ -135,7 +135,7 @@ export class RoomService {
   }
 
   public async updateRoomStatus(
-    id: number,
+    id: string | number,
     estado: RoomStatus
   ): Promise<Room> {
     this.validateId(id);
@@ -206,8 +206,8 @@ export class RoomService {
     }
   }
 
-  private validateId(id: number): void {
-    if (!Number.isInteger(id) || id <= 0) {
+  private validateId(id: string | number): void {
+    if (typeof id === 'number' && (!Number.isInteger(id) || id <= 0)) {
       throw new DomainError(
         'VALIDATION_ERROR',
         'El identificador del ambiente debe ser un entero positivo.'
