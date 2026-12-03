@@ -1,14 +1,21 @@
 import { Prisma, PrismaClient, User as PrismaUser } from '@prisma/client';
 import { ICreateUserDTO, IUpdateUserDTO, UserRole } from '../DTOs/user.dto';
+import { isUserRole } from '../auth/roles';
 import { DomainError } from '../errors/domain.error';
-import { User, UserFilters, UserId, UserRepository } from './user.repository';
+import {
+  AuthUserRepository,
+  User,
+  UserFilters,
+  UserId,
+  UserRepository
+} from './user.repository';
 
 const toUserRole = (value: string): UserRole => {
   if (value === 'ADMIN' || value === 'GUARDA' || value === 'INSTRUCTOR') return value;
   throw new Error(`Rol de usuario no reconocido en la base de datos: ${value}`);
 };
 
-export class PrismaUserRepository implements UserRepository {
+export class PrismaUserRepository implements UserRepository, AuthUserRepository {
   constructor(private readonly database: PrismaClient) {}
 
   public async create(input: ICreateUserDTO): Promise<User> {
@@ -42,6 +49,25 @@ export class PrismaUserRepository implements UserRepository {
   public async findByEmail(email: string): Promise<User | null> {
     const user = await this.database.user.findUnique({ where: { email } });
     return user ? this.toDomain(user) : null;
+  }
+
+  public async findByEmailForAuth(email: string) {
+    const user = await this.database.user.findUnique({ where: { email } });
+    if (!user) {
+      return null;
+    }
+    if (!isUserRole(user.rol)) {
+      throw new Error(`Rol de usuario no reconocido en la base de datos: ${user.rol}`);
+    }
+
+    return {
+      id: user.id,
+      email: user.email,
+      nombre: user.nombre,
+      rol: user.rol,
+      activo: user.activo,
+      passwordHash: user.passwordHash
+    };
   }
 
   public async update(id: UserId, input: IUpdateUserDTO): Promise<User | null> {
