@@ -10,6 +10,8 @@ import {
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+const BIGINT_PATTERN = /^[1-9]\d*$/;
+
 export class LoanService {
   constructor(
     private readonly loanRepository: LoanRepository
@@ -55,12 +57,11 @@ export class LoanService {
   }
 
   public async getLoanDetail(
-    id: number
+    id: string
   ): Promise<Loan> {
     this.validateId(id);
 
-    const loan =
-      await this.loanRepository.findById(id);
+    const loan = await this.loanRepository.findById(id);
 
     if (!loan) {
       throw new DomainError(
@@ -73,7 +74,7 @@ export class LoanService {
   }
 
   public async acceptLoan(
-    id: number
+    id: string
   ): Promise<Loan> {
     this.validateId(id);
 
@@ -104,11 +105,8 @@ export class LoanService {
     );
   }
 
-  private validateId(id: number): void {
-    if (
-      !Number.isInteger(id) ||
-      id <= 0
-    ) {
+  private validateId(id: string): void {
+    if (!BIGINT_PATTERN.test(id)) {
       throw new DomainError(
         'VALIDATION_ERROR',
         'El identificador del préstamo debe ser un entero positivo.'

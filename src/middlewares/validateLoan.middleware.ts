@@ -1,11 +1,21 @@
-import { Request, Response, NextFunction } from 'express';
+import {
+  Request,
+  Response,
+  NextFunction
+} from 'express';
+
 import { ICreateLoanDTO } from '../DTOs/loan.dto';
 
-const isUuid = (value: unknown): value is string =>
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+const BIGINT_PATTERN = /^[1-9]\d*$/;
+
+const isUuid = (
+  value: unknown
+): value is string =>
   typeof value === 'string' &&
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-    value
-  );
+  UUID_PATTERN.test(value);
 
 const isCreateLoanDTO = (
   value: unknown
@@ -28,6 +38,7 @@ const isCreateLoanDTO = (
   ]);
 
   return (
+    Object.keys(loan).length === allowedFields.size &&
     Object.keys(loan).every((key) =>
       allowedFields.has(key)
     ) &&
@@ -35,7 +46,8 @@ const isCreateLoanDTO = (
     isUuid(loan.instructorId) &&
     isUuid(loan.guardaId) &&
     typeof loan.numeroPc === 'number' &&
-    Number.isInteger(loan.numeroPc)
+    Number.isInteger(loan.numeroPc) &&
+    loan.numeroPc > 0
   );
 };
 
@@ -44,12 +56,52 @@ export const validateLoanPayload = (
   res: Response,
   next: NextFunction
 ): void => {
-  const body: unknown = req.body;
-
-  if (!isCreateLoanDTO(body)) {
+  if (!isCreateLoanDTO(req.body)) {
     res.status(400).json({
       success: false,
+      code: 'VALIDATION_ERROR',
       error: 'Datos del préstamo inválidos.'
+    });
+
+    return;
+  }
+
+  next();
+};
+
+export const validateLoanIdParameter = (
+  req: Request<{ id: string }>,
+  res: Response,
+  next: NextFunction
+): void => {
+  if (!BIGINT_PATTERN.test(req.params.id)) {
+    res.status(400).json({
+      success: false,
+      code: 'VALIDATION_ERROR',
+      error: 'El identificador del préstamo debe ser un entero positivo.'
+    });
+
+    return;
+  }
+
+  next();
+};
+
+export const validateLoanSearchQuery = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  const { roomId } = req.query;
+
+  if (
+    roomId !== undefined &&
+    !isUuid(roomId)
+  ) {
+    res.status(400).json({
+      success: false,
+      code: 'VALIDATION_ERROR',
+      error: 'El filtro roomId debe ser un UUID válido.'
     });
 
     return;
