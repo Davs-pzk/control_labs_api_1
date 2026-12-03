@@ -1,6 +1,8 @@
 export interface ICreateLoanDTO {
-    aula: string;
-    numeroPC: number;
-    nombreGuardaEntrega: string;
-    instrutorRecibe: string;
+  roomId: string;
+  instructorId: string;
+  guardaId: string;
+  numeroPc: number;
 }
+
+export type LoanStatus = 'PENDIENTE_APROBACION' | 'APROBADO_Y_FIRMADO';

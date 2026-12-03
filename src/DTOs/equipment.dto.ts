@@ -1,5 +1,19 @@
+export type EquipmentType =
+  | 'COMPUTADOR'
+  | 'MOUSE'
+  | 'TECLADO'
+  | 'CARGADOR'
+  | 'TELEVISOR'
+  | 'CONTROL_TV';
+
+export type EquipmentStatus =
+  | 'OPERATIVO'
+  | 'MANTENIMIENTO'
+  | 'FUERA_DE_SERVICIO';
+
 export interface ICreateEquipmentDTO {
-    numeroEquipo: number;
-    marca: string;
-    numeroDeEquipos: number;
+  placaSena: string;
+  codigoActivo: string;
+  tipo: EquipmentType;
+  roomId: string;
 }

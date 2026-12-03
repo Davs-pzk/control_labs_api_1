@@ -1,6 +1,7 @@
+export type UserRole = 'ADMIN' | 'GUARDA' | 'INSTRUCTOR';
+
 export interface ICreateUserDTO {
-    nombre: string;
-    identidad: number;
-    edad: number;
-    cargo: string;
+  email: string;
+  nombre: string;
+  rol: UserRole;
 }

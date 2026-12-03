@@ -1,17 +1,35 @@
 import { Request, Response, NextFunction } from 'express';
 import { ICreateEnvironmentDTO } from '../DTOs/environment.dto';
 
-const isCreateEnvironmentDTO = (value: unknown): value is ICreateEnvironmentDTO => {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+const isCreateEnvironmentDTO = (
+  value: unknown
+): value is ICreateEnvironmentDTO => {
+  if (
+    typeof value !== 'object' ||
+    value === null ||
+    Array.isArray(value)
+  ) {
     return false;
   }
 
   const environment = value as Record<string, unknown>;
+
+  const allowedFields = new Set([
+    'nombre',
+    'bloque',
+    'capacidadPcs'
+  ]);
+
   return (
-    typeof environment.numero === 'number' && Number.isInteger(environment.numero)&&
-    typeof environment.capacidad === 'number' && Number.isInteger(environment.capacidad) &&
-    typeof environment.numeroEquipos === 'number' && Number.isInteger(environment.numeroEquipos) &&
-    typeof environment.instructorRecibe === 'string' && environment.instructorRecibe.trim() !== ''
+    Object.keys(environment).every((key) =>
+      allowedFields.has(key)
+    ) &&
+    typeof environment.nombre === 'string' &&
+    environment.nombre.trim() !== '' &&
+    typeof environment.bloque === 'string' &&
+    environment.bloque.trim() !== '' &&
+    typeof environment.capacidadPcs === 'number' &&
+    Number.isInteger(environment.capacidadPcs)
   );
 };
 
@@ -27,6 +45,7 @@ export const validateEnvironmentPayload = (
       success: false,
       error: 'Datos del ambiente inválidos.'
     });
+
     return;
   }
 

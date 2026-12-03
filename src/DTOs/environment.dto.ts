@@ -1,6 +1,7 @@
 export interface ICreateEnvironmentDTO {
-    numero: number;
-    capacidad: number;
-    numeroEquipos: number;
-    instrutorRecibe: string;
+  nombre: string;
+  bloque: string;
+  capacidadPcs: number;
 }
+
+export type EnvironmentStatus = 'OPERATIVO' | 'MANTENIMIENTO' | 'INACTIVO';
