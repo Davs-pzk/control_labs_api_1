@@ -2,13 +2,13 @@ import { ICreateUserDTO, IUpdateUserDTO } from '../DTOs/user.dto';
 import { User, UserFilters, UserRepository } from './user.repository';
 
 export class InMemoryUserRepository implements UserRepository {
-  private readonly users = new Map<number, User>();
+  private readonly users = new Map<string, User>();
   private nextId = 1;
 
   public async create(input: ICreateUserDTO): Promise<User> {
     const user: User = {
       ...input,
-      id: this.nextId++,
+      id: String(this.nextId++),
       activo: true,
       createdAt: new Date().toISOString()
     };
@@ -32,7 +32,7 @@ export class InMemoryUserRepository implements UserRepository {
   }
 
   public async findById(id: number): Promise<User | null> {
-    const user = this.users.get(id);
+    const user = this.users.get(String(id));
     return user ? { ...user } : null;
   }
 
@@ -48,7 +48,7 @@ export class InMemoryUserRepository implements UserRepository {
     id: number,
     input: IUpdateUserDTO
   ): Promise<User | null> {
-    const user = this.users.get(id);
+    const user = this.users.get(String(id));
 
     if (!user) {
       return null;
@@ -59,7 +59,7 @@ export class InMemoryUserRepository implements UserRepository {
       ...input
     };
 
-    this.users.set(id, updated);
+    this.users.set(String(id), updated);
     return { ...updated };
   }
 
@@ -67,7 +67,7 @@ export class InMemoryUserRepository implements UserRepository {
     id: number,
     activo: boolean
   ): Promise<User | null> {
-    const user = this.users.get(id);
+    const user = this.users.get(String(id));
 
     if (!user) {
       return null;
@@ -78,7 +78,7 @@ export class InMemoryUserRepository implements UserRepository {
       activo
     };
 
-    this.users.set(id, updated);
+    this.users.set(String(id), updated);
     return { ...updated };
   }
 }

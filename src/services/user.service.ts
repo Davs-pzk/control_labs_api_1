@@ -89,7 +89,7 @@ export class UserService {
         changes.email
       );
 
-      if (existing && existing.id !== id) {
+      if (existing && existing.id !== String(id)) {
         throw new DomainError(
           'CONFLICT',
           'Ya existe un usuario registrado con ese email.'

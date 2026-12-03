@@ -2,13 +2,13 @@ import { ICreateRoomDTO, IUpdateRoomDTO, RoomStatus } from '../DTOs/room.dto';
 import { Room,RoomFilters, RoomRepository } from './room.repository';
 
 export class InMemoryRoomRepository implements RoomRepository {
-  private readonly rooms = new Map<number, Room>();
+  private readonly rooms = new Map<string, Room>();
   private nextId = 1;
 
   public async create(input: ICreateRoomDTO): Promise<Room> {
     const room: Room = {
       ...input,
-      id: this.nextId++,
+      id: String(this.nextId++),
       estado: 'OPERATIVO'
     };
 
@@ -31,7 +31,7 @@ export class InMemoryRoomRepository implements RoomRepository {
   }
 
   public async findById(id: number): Promise<Room | null> {
-    const room = this.rooms.get(id);
+    const room = this.rooms.get(String(id));
     return room ? { ...room } : null;
   }
 
@@ -47,7 +47,7 @@ export class InMemoryRoomRepository implements RoomRepository {
     id: number,
     input: IUpdateRoomDTO
   ): Promise<Room | null> {
-    const room = this.rooms.get(id);
+    const room = this.rooms.get(String(id));
 
     if (!room) {
       return null;
@@ -58,7 +58,7 @@ export class InMemoryRoomRepository implements RoomRepository {
       ...input
     };
 
-    this.rooms.set(id, updated);
+    this.rooms.set(String(id), updated);
     return { ...updated };
   }
 
@@ -66,7 +66,7 @@ export class InMemoryRoomRepository implements RoomRepository {
     id: number,
     estado: RoomStatus
   ): Promise<Room | null> {
-    const room = this.rooms.get(id);
+    const room = this.rooms.get(String(id));
 
     if (!room) {
       return null;
@@ -77,7 +77,7 @@ export class InMemoryRoomRepository implements RoomRepository {
       estado
     };
 
-    this.rooms.set(id, updated);
+    this.rooms.set(String(id), updated);
     return { ...updated };
   }
 }

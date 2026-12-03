@@ -114,7 +114,7 @@ export class RoomService {
         changes.nombre
       );
 
-      if (existing && existing.id !== id) {
+      if (existing && existing.id !== String(id)) {
         throw new DomainError(
           'CONFLICT',
           'Ya existe un ambiente registrado con ese nombre.'

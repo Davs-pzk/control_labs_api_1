@@ -142,7 +142,7 @@ export class EquipmentService {
         changes.placaSena
       );
 
-      if (existing && existing.id !== id) {
+      if (existing && existing.id !== String(id)) {
         throw new DomainError(
           'CONFLICT',
           'Ya existe un equipo registrado con esa placaSena.'
@@ -155,7 +155,7 @@ export class EquipmentService {
         changes.codigoActivo
       );
 
-      if (existing && existing.id !== id) {
+      if (existing && existing.id !== String(id)) {
         throw new DomainError(
           'CONFLICT',
           'Ya existe un equipo registrado con ese codigoActivo.'

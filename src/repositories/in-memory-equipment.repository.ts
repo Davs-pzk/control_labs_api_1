@@ -4,7 +4,7 @@ import { Equipment, EquipmentFilters, EquipmentRepository } from './equipment.re
 export class InMemoryEquipmentRepository
   implements EquipmentRepository
 {
-  private readonly equipment = new Map<number, Equipment>();
+  private readonly equipment = new Map<string, Equipment>();
   private nextId = 1;
 
   public async create(
@@ -12,7 +12,7 @@ export class InMemoryEquipmentRepository
   ): Promise<Equipment> {
     const equipment: Equipment = {
       ...input,
-      id: this.nextId++,
+      id: String(this.nextId++),
       estado: 'OPERATIVO'
     };
 
@@ -37,7 +37,7 @@ export class InMemoryEquipmentRepository
   }
 
   public async findById(id: number): Promise<Equipment | null> {
-    const item = this.equipment.get(id);
+    const item = this.equipment.get(String(id));
     return item ? { ...item } : null;
   }
 
@@ -65,7 +65,7 @@ export class InMemoryEquipmentRepository
     id: number,
     input: IUpdateEquipmentDTO
   ): Promise<Equipment | null> {
-    const item = this.equipment.get(id);
+    const item = this.equipment.get(String(id));
 
     if (!item) {
       return null;
@@ -76,7 +76,7 @@ export class InMemoryEquipmentRepository
       ...input
     };
 
-    this.equipment.set(id, updated);
+    this.equipment.set(String(id), updated);
     return { ...updated };
   }
 }
