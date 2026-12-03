@@ -4,7 +4,8 @@ import { DomainError } from '../errors/domain.error';
 const domainErrorStatus: Record<DomainError['code'], number> = {
   VALIDATION_ERROR: 400,
   NOT_FOUND: 404,
-  CONFLICT: 409
+  CONFLICT: 409,
+  FORBIDDEN: 403
 };
 
 export const globalErrorHandler = (
@@ -24,7 +25,6 @@ export const globalErrorHandler = (
       code: err.code,
       error: err.message
     });
-
     return;
   }
 
@@ -38,12 +38,10 @@ export const globalErrorHandler = (
       success: false,
       error: 'El cuerpo JSON está malformado.'
     });
-
     return;
   }
 
   console.error(err);
-
   res.status(500).json({
     status: 'error',
     message: 'Error interno del servidor en ControlLabs',
